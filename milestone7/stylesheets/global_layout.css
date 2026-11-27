@@ -64,16 +64,17 @@
 }
 
 @layer layout{
+    /* make base grid for mobile just one column with the required rows to fit items*/
     .grid-layout {
         display: grid;
-        grid-template-columns: 1fr; /* changed */
+        grid-template-columns: 1fr; 
         min-height: 100vh;
         min-height: 100dvh;
-        grid-template-rows: repeat(3, minmax(min-content, max-content)) minmax(min-content, 1fr) min-content; /* changed */
+        grid-template-rows: repeat(3, minmax(min-content, max-content)) minmax(min-content, 1fr) min-content; 
         
-
+        /* Header is first row, also all styling since it is used on all pages exactly the same*/
         & header{
-            grid-column: 1 / -1; /* changed */
+            grid-column: 1 / -1; 
             grid-row: 1 / 2;
             justify-items: center;
             
@@ -85,9 +86,9 @@
                 gap: 2rem;
                 text-align: center;
                 background-color: var(--color-nav);
-                width: 100%; /* changed no more padding just width*/
-                border-bottom: 2px solid var(--color-text); /* changed to add seperation to nav*/
-                padding: 0 1rem; /* changed */
+                width: 100%;
+                border-bottom: 2px solid var(--color-text);
+                padding: 0 1rem; 
 
                 & img{
                     height: 3rem;
@@ -105,6 +106,7 @@
             
         }
 
+        /* menu button styling stuff for mobile hamburger menu also second row*/
         & .menu-toggle{
             grid-row: 2 / 3;
             height: 2.5rem;
@@ -128,6 +130,8 @@
             }
         }
             
+        /* Mobile menu that is sticky and shows up under the hamburger menu even when in the sticky state unlike the class lab that causes the menu button to be hidden behind the elements if scrolled too far
+        Third row after the menu button for skinny screens*/
         & nav {
             grid-column: 1 / 2;
             grid-row: 3 / 4;
@@ -185,17 +189,19 @@
             }
         }
 
+        /* Main in 4th row super simple*/
         & main{
-            grid-column: 1 / -1; /* changed */
-            grid-row: 4 / 5; /* changed */
+            grid-column: 1 / -1; 
+            grid-row: 4 / 5; 
             justify-items: center;
             padding: 0 1rem 1rem;
             margin-top: 1rem;
         }
 
+        /* Footer last row also very straight forward the same on every page */
         & footer{
             grid-column: 1 / -1;
-            grid-row: 5 / 6; /* changed */
+            grid-row: 5 / 6; 
             background-color: var(--color-footer);
             padding: 1rem;
             justify-items: center;
@@ -259,6 +265,7 @@
         }
     }
 
+    /* Case for a portrait device with enough space to display the full horizontal nav */
     @media (orientation: portrait) and (min-width: 35rem){
         .grid-layout {
             grid-template-rows: repeat(2, minmax(min-content, max-content)) minmax(min-content, 1fr) min-content;
@@ -267,7 +274,7 @@
 
             & nav{
                 display: block;
-                grid-row: 2 / 3; /* changed */
+                grid-row: 2 / 3; 
                 margin-bottom: 1rem;
                 justify-items: center;
                 
@@ -291,6 +298,7 @@
         }
     }
 
+    /* Case for landscape also include a scroll bar if the window is too small to display all the nav at once so that the nav can be sticky and so there is no more length to the page then nessisary dictated to the size of the content on the page */
     @media (orientation: landscape){
         .grid-layout {
             grid-template-columns: 4.5rem 1fr;
