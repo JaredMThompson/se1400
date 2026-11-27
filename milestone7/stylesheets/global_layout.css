@@ -302,7 +302,7 @@
     @media (orientation: landscape){
         .grid-layout {
             grid-template-columns: 4.5rem 1fr;
-            grid-template-rows: minmax(6rem, max-content) minmax(min-content, 1fr) min-content;
+            grid-template-rows: minmax(6rem, max-content) minmax(calc(100vh - 6rem), 1fr) min-content;
             
             & .menu-toggle{display: none;}
 
