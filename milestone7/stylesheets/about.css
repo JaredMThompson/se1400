@@ -26,37 +26,38 @@ Defined in root of global layout:
         width: 100%;
         max-width: var(--content-width);
         padding: 1rem 1rem 2rem;
-        text-align: center;
+        text-align: left;
 
-        & .button-layout{
-            display: grid;
-            grid-template-columns: repeat(2, minmax(min-content, 35%));
-            gap: 1rem;
-            justify-content: center;
-            
-            & #solo{
-                grid-column: 1 / -1;
-                grid-row: 1 / 2;
-            }
-
-            & #multi{
-                grid-column: 1 / -1;
-                grid-row: 2 / 3;
-            }
-
-            & #custom{
-                grid-column: 1 / 2;
-                grid-row: 3 / 4;
-            }
-
-            & #tutorial{
-                grid-row: 3 / 4;
-                grid-column: 2 / 3;
-            }
+        & h1, & h2{
+            text-align: center;
+        }
+        
+        & img{
+            float: left;
+            height: auto;
+            width: 5rem;
+            margin-right: 1rem;
+            border-radius: 1rem;
+            border: 2px solid var(--color-content-area-border);
         }
 
         & p{
-            font-size: 0.75rem;
+            text-indent: 4ch;
+        }
+        
+        & #to-top{
+            text-indent: 0;
+            text-align: center;
+        }
+
+        & a{
+            color: var(--color-content-area-text);
+            text-decoration: underline;
+            font-weight: normal;
+
+            &:is(:hover, :active, :focus){
+                font-weight: bold;
+            }
         }
     }
 }
