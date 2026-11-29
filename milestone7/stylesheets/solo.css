@@ -14,7 +14,7 @@ Defined in root of global layout:
 }
 */
 :root{
-    --content-width: 50%;
+    --content-width: calc(56rem + 10px);
 }
 
 @layer page{
@@ -23,13 +23,13 @@ Defined in root of global layout:
         background-color: var(--color-content-area-bg);
         border-radius: 2rem;
         border: 5px solid var(--color-content-area-border);
-        width: 100%;
         max-width: var(--content-width);
         height: calc(100vh - 12rem);
         padding: 1rem;
         text-align: center;
+        justify-content: center;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
         gap: 1rem;
         & .card{
             border: 2px solid var(--color-content-area-border);
