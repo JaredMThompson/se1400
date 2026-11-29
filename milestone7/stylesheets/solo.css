@@ -36,6 +36,7 @@ Defined in root of global layout:
             border-radius: 1.5rem;
             color: var(--color-button-text);
             background-color: var(--color-content-area-border);
+            overflow: hidden;
             & img{
                 width: 100%;
             }
