@@ -1,4 +1,5 @@
 const content = document.getElementById("content");
+const modal = document.getElementById("selection-modal")
 console.log(content);
 let cardsHTML = "";
 for (const item of presetImages){
@@ -7,3 +8,7 @@ for (const item of presetImages){
 content.innerHTML = cardsHTML;
 content.style.height = 'auto';
 console.log(content);
+modal.showModal();
+modal.addEventListener("click", function(){
+    modal.close();
+});

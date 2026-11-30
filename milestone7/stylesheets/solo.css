@@ -31,15 +31,43 @@ Defined in root of global layout:
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
         gap: 1rem;
+
         & .card{
+            display: block;
+            position: relative;
             border: 2px solid var(--color-content-area-border);
             border-radius: 1.5rem;
             color: var(--color-button-text);
             background-color: var(--color-content-area-border);
             overflow: hidden;
+            cursor: pointer;
+
             & img{
                 width: 100%;
             }
+
+            &::after{
+                content: "";
+                position: absolute;
+                bottom: 6px;
+                width: 75%;
+                left: calc(25% / 2);
+                height: 4px;
+                border-radius: 2px;
+                background: var(--color-text);
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.5s ease;
+            }
+
+            &:hover::after{
+                transform: scaleX(1);
+            }
         }
+    }
+
+    dialog{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
