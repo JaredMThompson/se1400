@@ -67,7 +67,5 @@ Defined in root of global layout:
     }
 
     dialog{
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
     }
 }

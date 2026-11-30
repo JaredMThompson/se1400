@@ -8,7 +8,15 @@ for (const item of presetImages){
 content.innerHTML = cardsHTML;
 content.style.height = 'auto';
 console.log(content);
-modal.showModal();
+
+content.addEventListener("click", (event) => {
+    const card = event.target.closest(".card");
+    if (!card) return;
+    const selected = presetImages.find((item) => item.id === card.id);
+    if (!selected) return;
+    modal.showModal();
+})
+
 modal.addEventListener("click", function(){
     modal.close();
 });
